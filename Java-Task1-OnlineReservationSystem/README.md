@@ -15,7 +15,7 @@ Located in [`online-reservation-system/`](./online-reservation-system/).
 
 ### Build & Run
 ```powershell
-cd "c:\Users\chait\Downloads\OIBSIP\Task-1-Online-Reservation-System\online-reservation-system"
+cd "c:\Users\chait\Downloads\OIBSIP\Java-Task1-OnlineReservationSystem\online-reservation-system"
 java -jar target\online-reservation-system-1.0.0.jar
 ```
 

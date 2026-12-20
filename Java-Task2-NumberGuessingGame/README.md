@@ -8,7 +8,7 @@ Located in [`number-guessing-game/`](./number-guessing-game/).
 
 ### Build & Run
 ```powershell
-cd "c:\Users\chait\Downloads\OIBSIP\Task-2-Number-Guessing-Game\number-guessing-game"
+cd "c:\Users\chait\Downloads\OIBSIP\Java-Task2-NumberGuessingGame\number-guessing-game"
 mvn clean package
 java -jar target\guessing-game.jar gui      # Swing GUI (default)
 java -jar target\guessing-game.jar console  # Console mode

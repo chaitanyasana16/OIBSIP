@@ -6,7 +6,7 @@ Completed **Spring Boot 3 + Thymeleaf + Spring Security 6 + JPA (H2 / MySQL 8)**
 Located in [`digital-library/`](./digital-library/).
 
 ```powershell
-cd "c:\Users\chait\Downloads\OIBSIP\Task-3-Digital-Library-Management-System\digital-library"
+cd "c:\Users\chait\Downloads\OIBSIP\Java-Task3-DigitalLibraryManagementSystem\digital-library"
 mvn clean package
 java -jar target\library.jar
 ```
@@ -15,4 +15,4 @@ Open **http://localhost:8080** — demo logins: `admin / Admin@123`, `member1 / 
 See [`digital-library/README.md`](./digital-library/README.md) for MySQL profile setup, configuration properties, and end-to-end demo script.
 
 ## Screenshot
-![Digital library](screenshots/library-home.svg)
+![Digital library](screenshots/library-dashboard.svg)
