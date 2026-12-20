@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="700" viewBox="0 0 1100 700">
+  <rect width="1100" height="700" fill="#111827"/>
+  <rect x="290" y="90" width="520" height="520" rx="24" fill="#1f2937"/>
+  <text x="550" y="160" fill="#a78bfa" font-family="Arial" font-size="18" font-weight="700" text-anchor="middle">GUESS MASTER</text>
+  <text x="550" y="220" fill="#f8fafc" font-family="Arial" font-size="32" font-weight="700" text-anchor="middle">I'm thinking of a number</text>
+  <text x="550" y="260" fill="#cbd5e1" font-family="Arial" font-size="18" text-anchor="middle">Between 1 and 100. You have 7 tries.</text>
+  <rect x="390" y="320" width="320" height="8" rx="4" fill="#374151"/>
+  <rect x="390" y="380" width="220" height="60" rx="12" fill="#111827" stroke="#374151"/>
+  <rect x="620" y="380" width="90" height="60" rx="12" fill="#8b5cf6"/>
+  <text x="665" y="417" fill="#fff" font-family="Arial" font-size="18" font-weight="700" text-anchor="middle">Guess</text>
+</svg>
