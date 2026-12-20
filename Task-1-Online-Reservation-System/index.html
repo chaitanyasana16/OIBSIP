@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Online Reservation System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- LOGIN VIEW -->
+  <section id="loginView" class="card login-card" aria-labelledby="loginTitle">
+    <header class="header">
+      <p class="eyebrow">Railway Reservation Portal</p>
+      <h1 id="loginTitle">Online Reservation System</h1>
+      <p class="subtitle">Please sign in to continue</p>
+    </header>
+
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="loginUsername">Username</label>
+        <input id="loginUsername" name="username" type="text" autocomplete="username" placeholder="Enter username (demo: admin)" required>
+      </div>
+      <div class="field">
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Enter password" required>
+      </div>
+
+      <div id="loginError" class="alert alert-error" role="alert" hidden></div>
+
+      <div class="actions">
+        <button id="loginButton" type="submit" class="btn btn-primary">Login</button>
+      </div>
+      <p class="hint center">Demo credentials: <code>admin</code> / <code>Admin@123</code></p>
+    </form>
+  </section>
+
+  <!-- MAIN APPLICATION VIEW -->
+  <main id="appView" class="card app-card" hidden>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Railway Reservation Portal</p>
+        <h1>Online Reservation System</h1>
+      </div>
+      <button id="logoutButton" type="button" class="btn btn-secondary">Logout</button>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Reservation actions">
+      <button id="tabBook" class="tab active" type="button" role="tab" aria-selected="true" aria-controls="bookPanel">Book Ticket</button>
+      <button id="tabCancel" class="tab" type="button" role="tab" aria-selected="false" aria-controls="cancelPanel">Cancel Ticket</button>
+    </nav>
+
+    <!-- BOOK TICKET TAB -->
+    <section id="bookPanel" class="tab-panel" role="tabpanel" aria-labelledby="tabBook">
+      <form id="bookingForm" novalidate>
+        <div class="grid-2">
+          <div class="field span-2">
+            <label for="passengerName">Passenger Name</label>
+            <input id="passengerName" type="text" maxlength="50" placeholder="Letters and spaces only (2–50 chars)">
+          </div>
+
+          <div class="field">
+            <label for="sourceStation">Source Station</label>
+            <select id="sourceStation"></select>
+          </div>
+          <div class="field">
+            <label for="destStation">Destination Station</label>
+            <select id="destStation"></select>
+          </div>
+
+          <div class="field">
+            <label for="trainNo">Train Number</label>
+            <input id="trainNo" type="text" inputmode="numeric" maxlength="5" placeholder="e.g. 12952 or click a row below">
+          </div>
+          <div class="field">
+            <label for="trainName">Train Name (read-only)</label>
+            <input id="trainName" type="text" readonly placeholder="Auto-populated from train number">
+          </div>
+
+          <div class="field span-2">
+            <label for="trainTiming">Train Timing (read-only)</label>
+            <input id="trainTiming" type="text" readonly placeholder="Departure and arrival times between selected stations">
+          </div>
+
+          <div class="field">
+            <label for="classType">Class Type</label>
+            <select id="classType">
+              <option value="SL">SL - Sleeper</option>
+              <option value="3A">3A - AC 3 Tier</option>
+              <option value="2A">2A - AC 2 Tier</option>
+              <option value="1A">1A - AC First Class</option>
+              <option value="CC">CC - AC Chair Car</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="journeyDate">Date of Journey</label>
+            <input id="journeyDate" type="text" maxlength="10" placeholder="yyyy-MM-dd">
+            <span class="hint">Strict format: yyyy-MM-dd (today to +120 days)</span>
+          </div>
+        </div>
+
+        <section class="schedule-box" aria-labelledby="scheduleHeading">
+          <div class="schedule-header">
+            <h2 id="scheduleHeading">Available Trains &amp; Timings</h2>
+            <span id="availabilityStatus" class="status-text">Select source and destination to view available trains.</span>
+          </div>
+          <div class="table-wrap">
+            <table id="availabilityTable">
+              <thead>
+                <tr>
+                  <th>Train No</th>
+                  <th>Train Name</th>
+                  <th>Departure</th>
+                  <th>Arrival</th>
+                  <th>Day</th>
+                </tr>
+              </thead>
+              <tbody id="availabilityBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <div id="bookingErrors" class="alert alert-error" role="alert" hidden></div>
+        <div id="bookingSuccess" class="alert alert-success" role="status" hidden></div>
+
+        <div class="actions">
+          <button id="clearBookingButton" type="button" class="btn btn-secondary">Clear</button>
+          <button id="bookButton" type="submit" class="btn btn-primary">Book</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- CANCEL TICKET TAB -->
+    <section id="cancelPanel" class="tab-panel" role="tabpanel" aria-labelledby="tabCancel" hidden>
+      <form id="fetchForm" class="fetch-row" novalidate>
+        <div class="field grow">
+          <label for="pnrInput">Enter 10-Digit PNR</label>
+          <input id="pnrInput" type="text" inputmode="numeric" maxlength="10" placeholder="e.g. 4829103847">
+        </div>
+        <button id="fetchButton" type="submit" class="btn btn-primary">Fetch</button>
+      </form>
+
+      <div id="cancelMessage" class="alert" role="status" hidden></div>
+
+      <div class="details-card" aria-label="Reservation details">
+        <h2>Reservation Details</h2>
+        <dl class="details-grid">
+          <dt>PNR</dt><dd id="detailPnr">—</dd>
+          <dt>Passenger</dt><dd id="detailPassenger">—</dd>
+          <dt>Train</dt><dd id="detailTrain">—</dd>
+          <dt>Class</dt><dd id="detailClass">—</dd>
+          <dt>Journey Date</dt><dd id="detailDate">—</dd>
+          <dt>Source</dt><dd id="detailSource">—</dd>
+          <dt>Destination</dt><dd id="detailDestination">—</dd>
+          <dt>Timing</dt><dd id="detailTiming">—</dd>
+          <dt>Booked At</dt><dd id="detailBookedAt">—</dd>
+          <dt>Booked By</dt><dd id="detailBookedBy">—</dd>
+        </dl>
+      </div>
+
+      <div class="actions">
+        <button id="confirmCancelButton" type="button" class="btn btn-danger" disabled>Confirm Cancellation</button>
+      </div>
+    </section>
+
+    <footer class="status-bar">
+      <span id="userStatusBar">Logged in as: —</span>
+      <span class="hint">25 stations · 27 trains · Saved locally in browser</span>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

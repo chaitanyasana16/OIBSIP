@@ -1,0 +1,19 @@
+# Maven build output
+target/
+**/target/
+
+# SQLite runtime database
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+
+# IDE and OS files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
