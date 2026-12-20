@@ -18,6 +18,7 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * Business logic for fine calculation, retrieval, and admin payment processing.
@@ -88,7 +89,7 @@ public class FineService {
 
     @Transactional
     public Fine markAsPaid(Long fineId, User admin) {
-        Fine fine = fineRepository.findById(fineId)
+        Fine fine = fineRepository.findById(Objects.requireNonNull(fineId, "fineId must not be null"))
                 .orElseThrow(() -> new NotFoundException("Fine not found: " + fineId));
         if (fine.getStatus() == FineStatus.PAID) {
             throw new BusinessRuleException("This fine is already marked as paid.");

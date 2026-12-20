@@ -20,6 +20,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * Business logic for catalogue browsing, searching, category management, and book CRUD.
@@ -60,7 +61,7 @@ public class BookService {
     }
 
     public Book getById(Long id) {
-        return bookRepository.findById(id)
+        return bookRepository.findById(Objects.requireNonNull(id, "id must not be null"))
                 .orElseThrow(() -> new NotFoundException("Book not found: " + id));
     }
 
@@ -161,7 +162,7 @@ public class BookService {
         if (hasReservations) {
             throw new BusinessRuleException("Cannot delete book while it has active reservations.");
         }
-        bookRepository.delete(book);
+        bookRepository.delete(Objects.requireNonNull(book, "book must not be null"));
     }
 
     private Category resolveCategory(Long categoryId, String newCategoryName) {

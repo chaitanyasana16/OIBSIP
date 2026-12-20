@@ -21,6 +21,7 @@ import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 
 /**
@@ -86,7 +87,7 @@ public class ReservationService {
      */
     @Transactional
     public void cancelReservation(Long reservationId, User member) {
-        Reservation reservation = reservationRepository.findById(reservationId)
+        Reservation reservation = reservationRepository.findById(Objects.requireNonNull(reservationId, "reservationId must not be null"))
                 .orElseThrow(() -> new NotFoundException("Reservation not found: " + reservationId));
 
         if (!reservation.getMember().getId().equals(member.getId())) {

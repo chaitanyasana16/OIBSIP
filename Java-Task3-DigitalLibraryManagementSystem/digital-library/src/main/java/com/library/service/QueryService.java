@@ -11,6 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * Business logic for member contact queries and admin resolution notes.
@@ -47,7 +48,7 @@ public class QueryService {
     }
 
     public LibraryQuery getById(Long id) {
-        return queryRepository.findById(id)
+        return queryRepository.findById(Objects.requireNonNull(id, "id must not be null"))
                 .orElseThrow(() -> new NotFoundException("Query not found: " + id));
     }
 

@@ -20,6 +20,7 @@ import java.math.BigDecimal;
 import java.time.Clock;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 
 /**
@@ -117,7 +118,7 @@ public class LoanService {
      */
     @Transactional
     public Fine returnBook(Long loanId, User member) {
-        Loan loan = loanRepository.findById(loanId)
+        Loan loan = loanRepository.findById(Objects.requireNonNull(loanId, "loanId must not be null"))
                 .orElseThrow(() -> new NotFoundException("Loan not found: " + loanId));
 
         if (!loan.getMember().getId().equals(member.getId())) {

@@ -16,6 +16,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * Business logic for user registration and admin member management.
@@ -76,7 +77,7 @@ public class UserService {
     }
 
     public User getById(Long id) {
-        return userRepository.findById(id)
+        return userRepository.findById(Objects.requireNonNull(id, "id must not be null"))
                 .orElseThrow(() -> new NotFoundException("Member not found: " + id));
     }
 
@@ -106,6 +107,6 @@ public class UserService {
         if (fineRepository.existsByMemberIdAndStatus(memberId, FineStatus.UNPAID)) {
             throw new BusinessRuleException("Cannot delete member with unpaid fines. Disable the account instead.");
         }
-        userRepository.delete(target);
+        userRepository.delete(Objects.requireNonNull(target, "target must not be null"));
     }
 }
