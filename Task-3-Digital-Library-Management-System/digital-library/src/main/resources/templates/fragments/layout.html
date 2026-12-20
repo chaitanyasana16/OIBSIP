@@ -3,14 +3,14 @@
 <head th:fragment="head(title)">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title th:text="${title} + ' · Engineering Digital Library'">Engineering Digital Library</title>
+  <title th:text="${title} + ' · Digital Library Management System'">Digital Library Management System</title>
   <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
 
 <header th:fragment="navbar" class="navbar">
   <div class="container nav-inner">
-    <a class="brand" th:href="@{/books}">Engineering Digital Library</a>
+    <a class="brand" th:href="@{/books}">Digital Library Management System</a>
     <nav class="nav-links" aria-label="Main navigation">
       <a th:href="@{/books}">Catalogue</a>
 

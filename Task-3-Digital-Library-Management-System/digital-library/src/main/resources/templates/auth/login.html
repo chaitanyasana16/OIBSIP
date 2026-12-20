@@ -6,7 +6,7 @@
 <main class="container">
   <div class="card auth-card">
     <h1>Sign In</h1>
-    <p class="muted">Engineering Digital Library Portal</p>
+    <p class="muted">Digital Library Management System</p>
     <div th:replace="~{fragments/layout :: flash}"></div>
     <div th:if="${loginError}" class="alert alert-error" role="alert" th:text="${loginError}"></div>
     <div th:if="${param.logout}" class="alert alert-success" role="status">You have been signed out.</div>
