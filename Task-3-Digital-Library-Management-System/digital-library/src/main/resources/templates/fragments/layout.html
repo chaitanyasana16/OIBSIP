@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(title)">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${title} + ' · Engineering Digital Library'">Engineering Digital Library</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header th:fragment="navbar" class="navbar">
+  <div class="container nav-inner">
+    <a class="brand" th:href="@{/books}">Engineering Digital Library</a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a th:href="@{/books}">Catalogue</a>
+
+      <th:block sec:authorize="hasRole('USER')">
+        <a th:href="@{/loans/my}">My Loans</a>
+        <a th:href="@{/reservations/my}">My Reservations</a>
+        <a th:href="@{/fines/my}">My Fines</a>
+        <a th:href="@{/queries}">Contact</a>
+      </th:block>
+
+      <th:block sec:authorize="hasRole('ADMIN')">
+        <a th:href="@{/admin/dashboard}">Dashboard</a>
+        <a th:href="@{/admin/books}">Books</a>
+        <a th:href="@{/admin/loans}">Issued Loans</a>
+        <a th:href="@{/admin/members}">Members</a>
+        <a th:href="@{/admin/fines}">Fines</a>
+        <a th:href="@{/admin/queries}">Queries</a>
+      </th:block>
+
+      <th:block sec:authorize="isAnonymous()">
+        <a th:href="@{/login}">Login</a>
+        <a th:href="@{/register}" class="btn btn-primary btn-sm">Register</a>
+      </th:block>
+
+      <th:block sec:authorize="isAuthenticated()">
+        <span class="nav-user" sec:authentication="name">user</span>
+        <form th:action="@{/logout}" method="post" class="inline-form">
+          <button type="submit" class="btn btn-secondary btn-sm">Logout</button>
+        </form>
+      </th:block>
+    </nav>
+  </div>
+</header>
+
+<div th:fragment="flash">
+  <div th:if="${successMessage}" class="alert alert-success" role="status" th:text="${successMessage}"></div>
+  <div th:if="${errorMessage}" class="alert alert-error" role="alert" th:text="${errorMessage}"></div>
+</div>
+
+<footer th:fragment="footer" class="footer">
+  <div class="container">Digital Library Management System · Spring Boot 3 &amp; Thymeleaf</div>
+</footer>
+
+</body>
+</html>

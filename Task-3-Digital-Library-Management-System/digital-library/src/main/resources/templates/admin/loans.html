@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Issued Loans')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+<main class="container">
+  <div class="page-header">
+    <h1>Active Loans</h1>
+    <div class="actions" style="margin-top:0">
+      <a th:href="@{/admin/loans(filter='all')}" class="btn btn-sm"
+         th:classappend="${filter == 'all'} ? 'btn-primary' : 'btn-secondary'">All Active</a>
+      <a th:href="@{/admin/loans(filter='overdue')}" class="btn btn-sm"
+         th:classappend="${filter == 'overdue'} ? 'btn-primary' : 'btn-secondary'">Overdue Only</a>
+    </div>
+  </div>
+  <div th:replace="~{fragments/layout :: flash}"></div>
+
+  <div class="card">
+    <div class="table-wrap">
+      <table>
+        <thead>
+        <tr>
+          <th>Book</th>
+          <th>Member</th>
+          <th>Issue Date</th>
+          <th>Due Date</th>
+          <th>Days Overdue</th>
+          <th>Projected Fine</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:if="${#lists.isEmpty(loans)}">
+          <td colspan="6" class="muted" style="text-align:center">No active loans found for this filter.</td>
+        </tr>
+        <tr th:each="loan : ${loans}"
+            th:classappend="${loan.dueDate.isBefore(today)} ? 'overdue-row' : ''">
+          <td th:text="${loan.book.title}"></td>
+          <td th:text="${loan.member.name} + ' (' + ${loan.member.username} + ')'"></td>
+          <td th:text="${#temporals.format(loan.issueDate, 'dd MMM yyyy')}"></td>
+          <td th:text="${#temporals.format(loan.dueDate, 'dd MMM yyyy')}"></td>
+          <td>
+            <span th:if="${loan.dueDate.isBefore(today)}" class="badge badge-danger"
+                  th:text="${fineService.calculateOverdueDays(loan.dueDate, today)} + ' day(s)'"></span>
+            <span th:if="${!loan.dueDate.isBefore(today)}" class="badge badge-ok">On time</span>
+          </td>
+          <td th:text="'₹' + ${#numbers.formatDecimal(fineService.calculateFineAmount(loan.dueDate, today), 1, 2)}"></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

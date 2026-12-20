@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Sign In')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+<main class="container">
+  <div class="card auth-card">
+    <h1>Sign In</h1>
+    <p class="muted">Engineering Digital Library Portal</p>
+    <div th:replace="~{fragments/layout :: flash}"></div>
+    <div th:if="${loginError}" class="alert alert-error" role="alert" th:text="${loginError}"></div>
+    <div th:if="${param.logout}" class="alert alert-success" role="status">You have been signed out.</div>
+
+    <form th:action="@{/login}" method="post">
+      <div class="field">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" required autocomplete="username" autofocus>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" required autocomplete="current-password">
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%">Login</button>
+    </form>
+
+    <div class="rules-box">
+      <strong>Demo Accounts</strong>
+      <ul>
+        <li><strong>Student (CSE):</strong> <code>member1</code> / <code>Member@123</code></li>
+        <li><strong>Student (ECE, has overdue book):</strong> <code>member2</code> / <code>Member@123</code></li>
+        <li><strong>Librarian (Admin):</strong> <code>admin</code> / <code>Admin@123</code></li>
+      </ul>
+    </div>
+
+    <p class="muted" style="margin-top:14px">
+      New engineering student? <a th:href="@{/register}">Create a student account</a>
+    </p>
+  </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

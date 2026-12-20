@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('My Loans')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+<main class="container">
+  <div class="page-header">
+    <h1>My Loans</h1>
+    <a th:href="@{/books}" class="btn btn-secondary">Browse Catalogue</a>
+  </div>
+  <div th:replace="~{fragments/layout :: flash}"></div>
+
+  <div class="card">
+    <div class="table-wrap">
+      <table>
+        <thead>
+        <tr>
+          <th>Book</th>
+          <th>Issue Date</th>
+          <th>Due Date</th>
+          <th>Return Date</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:if="${#lists.isEmpty(loans)}">
+          <td colspan="6" class="muted" style="text-align:center">You have not borrowed any books yet.</td>
+        </tr>
+        <tr th:each="loan : ${loans}"
+            th:classappend="${loan.status.name() == 'ACTIVE' and loan.dueDate.isBefore(today)} ? 'overdue-row' : ''">
+          <td th:text="${loan.book.title}"></td>
+          <td th:text="${#temporals.format(loan.issueDate, 'dd MMM yyyy')}"></td>
+          <td th:text="${#temporals.format(loan.dueDate, 'dd MMM yyyy')}"></td>
+          <td th:text="${loan.returnDate != null ? #temporals.format(loan.returnDate, 'dd MMM yyyy') : '—'}"></td>
+          <td>
+            <span th:if="${loan.status.name() == 'ACTIVE' and loan.dueDate.isBefore(today)}" class="badge badge-danger"
+                  th:text="'Overdue (' + ${fineService.calculateOverdueDays(loan.dueDate, today)} + 'd)'"></span>
+            <span th:if="${loan.status.name() == 'ACTIVE' and !loan.dueDate.isBefore(today)}" class="badge badge-info">Issued</span>
+            <span th:if="${loan.status.name() == 'RETURNED'}" class="badge badge-ok">Returned</span>
+          </td>
+          <td>
+            <form th:if="${loan.status.name() == 'ACTIVE'}" th:action="@{/loans/{id}/return(id=${loan.id})}" method="post"
+                  onsubmit="return confirm('Return this book now?');">
+              <button type="submit" class="btn btn-primary btn-sm">Return</button>
+            </form>
+            <span th:if="${loan.status.name() == 'RETURNED'}" class="muted">—</span>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

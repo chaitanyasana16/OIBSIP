@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Digital Library Management System</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+  <main>
+    <aside><h1>Libra</h1><p>Digital collection</p><nav><button class="active">Catalog</button><button id="showBorrowed">Borrowed</button></nav></aside>
+    <section class="content">
+      <header><div><p class="eyebrow">Library dashboard</p><h2 id="viewTitle">Book catalog</h2></div><label class="search"><input id="search" placeholder="Search title or author"></label></header>
+      <div class="stats"><div><strong id="totalCount">0</strong><span>Total books</span></div><div><strong id="borrowedCount">0</strong><span>Borrowed</span></div></div>
+      <div id="bookGrid" class="grid"></div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

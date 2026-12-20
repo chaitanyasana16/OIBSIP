@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Member Detail')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+<main class="container">
+  <div class="page-header">
+    <h1 th:text="${member.name}">Member</h1>
+    <a th:href="@{/admin/members}" class="btn btn-secondary">Back to Members</a>
+  </div>
+  <div th:replace="~{fragments/layout :: flash}"></div>
+
+  <div class="card">
+    <dl class="detail-grid">
+      <dt>Username</dt><dd th:text="${member.username}"></dd>
+      <dt>Email</dt><dd th:text="${member.email}"></dd>
+      <dt>Account Status</dt>
+      <dd>
+        <span th:if="${member.enabled}" class="badge badge-ok">Enabled</span>
+        <span th:if="${!member.enabled}" class="badge badge-danger">Disabled</span>
+      </dd>
+      <dt>Unpaid Fines</dt><dd th:text="'₹' + ${#numbers.formatDecimal(unpaidTotal, 1, 2)}"></dd>
+    </dl>
+  </div>
+
+  <div class="card">
+    <h2>Loans</h2>
+    <div class="table-wrap" style="margin-top:10px">
+      <table>
+        <thead><tr><th>Book</th><th>Issue Date</th><th>Due Date</th><th>Return Date</th><th>Status</th></tr></thead>
+        <tbody>
+        <tr th:if="${#lists.isEmpty(loans)}"><td colspan="5" class="muted">No loans.</td></tr>
+        <tr th:each="l : ${loans}">
+          <td th:text="${l.book.title}"></td>
+          <td th:text="${#temporals.format(l.issueDate, 'dd MMM yyyy')}"></td>
+          <td th:text="${#temporals.format(l.dueDate, 'dd MMM yyyy')}"></td>
+          <td th:text="${l.returnDate != null ? #temporals.format(l.returnDate, 'dd MMM yyyy') : '—'}"></td>
+          <td th:text="${l.status}"></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Fines</h2>
+    <div class="table-wrap" style="margin-top:10px">
+      <table>
+        <thead><tr><th>Book</th><th>Amount</th><th>Status</th><th>Paid On</th></tr></thead>
+        <tbody>
+        <tr th:if="${#lists.isEmpty(fines)}"><td colspan="4" class="muted">No fines.</td></tr>
+        <tr th:each="f : ${fines}">
+          <td th:text="${f.loan.book.title}"></td>
+          <td th:text="'₹' + ${#numbers.formatDecimal(f.amount, 1, 2)}"></td>
+          <td th:text="${f.status}"></td>
+          <td th:text="${f.paidAt != null ? #temporals.format(f.paidAt, 'dd MMM yyyy') : '—'}"></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

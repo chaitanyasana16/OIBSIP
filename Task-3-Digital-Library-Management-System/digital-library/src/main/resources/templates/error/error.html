@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Error')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+<main class="container">
+  <div class="card auth-card" style="text-align:center">
+    <h1 th:text="${status != null ? status : 'Error'}">Error</h1>
+    <h2 th:text="${errorTitle != null ? errorTitle : 'Unexpected Error'}">Unexpected Error</h2>
+    <p class="muted" th:text="${errorMessage != null ? errorMessage : 'Please return to the catalogue.'}"></p>
+    <a class="btn btn-primary" th:href="@{/books}">Back to Catalogue</a>
+  </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

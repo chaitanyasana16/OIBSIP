@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('My Fines')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+<main class="container">
+  <div class="page-header">
+    <h1>My Fines</h1>
+    <span class="badge" th:classappend="${unpaidTotal.signum() > 0} ? 'badge-danger' : 'badge-ok'"
+          th:text="'Unpaid Total: ₹' + ${#numbers.formatDecimal(unpaidTotal, 1, 2)}"></span>
+  </div>
+  <div th:replace="~{fragments/layout :: flash}"></div>
+
+  <div class="card">
+    <p class="muted">Fines are settled at the library desk by an administrator.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+        <tr>
+          <th>Book</th>
+          <th>Due Date</th>
+          <th>Return Date</th>
+          <th>Amount</th>
+          <th>Status</th>
+          <th>Paid On</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:if="${#lists.isEmpty(fines)}">
+          <td colspan="6" class="muted" style="text-align:center">No fines recorded on your account.</td>
+        </tr>
+        <tr th:each="fine : ${fines}">
+          <td th:text="${fine.loan.book.title}"></td>
+          <td th:text="${#temporals.format(fine.loan.dueDate, 'dd MMM yyyy')}"></td>
+          <td th:text="${fine.loan.returnDate != null ? #temporals.format(fine.loan.returnDate, 'dd MMM yyyy') : '—'}"></td>
+          <td th:text="'₹' + ${#numbers.formatDecimal(fine.amount, 1, 2)}"></td>
+          <td>
+            <span th:if="${fine.status.name() == 'UNPAID'}" class="badge badge-danger">Unpaid</span>
+            <span th:if="${fine.status.name() == 'PAID'}" class="badge badge-ok">Paid</span>
+          </td>
+          <td th:text="${fine.paidAt != null ? #temporals.format(fine.paidAt, 'dd MMM yyyy') : '—'}"></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

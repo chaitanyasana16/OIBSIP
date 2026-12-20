@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Contact Library')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+<main class="container">
+  <div class="page-header">
+    <h1>Contact Library</h1>
+  </div>
+  <div th:replace="~{fragments/layout :: flash}"></div>
+
+  <div class="card">
+    <h2>Submit a Query</h2>
+    <form th:action="@{/queries}" th:object="${queryForm}" method="post" novalidate style="margin-top:12px">
+      <div class="field">
+        <label for="subject">Subject</label>
+        <input id="subject" type="text" th:field="*{subject}" maxlength="150" required>
+        <span class="field-error" th:if="${#fields.hasErrors('subject')}" th:errors="*{subject}"></span>
+      </div>
+      <div class="field">
+        <label for="message">Message (max 1000 chars)</label>
+        <textarea id="message" rows="4" th:field="*{message}" maxlength="1000" required></textarea>
+        <span class="field-error" th:if="${#fields.hasErrors('message')}" th:errors="*{message}"></span>
+      </div>
+      <button type="submit" class="btn btn-primary">Send Query</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>My Past Queries</h2>
+    <div class="table-wrap" style="margin-top:12px">
+      <table>
+        <thead>
+        <tr>
+          <th>Date</th>
+          <th>Subject</th>
+          <th>Status</th>
+          <th>Admin Note</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:if="${#lists.isEmpty(queries)}">
+          <td colspan="4" class="muted" style="text-align:center">You have not submitted any queries yet.</td>
+        </tr>
+        <tr th:each="q : ${queries}">
+          <td th:text="${#temporals.format(q.createdAt, 'dd MMM yyyy')}"></td>
+          <td th:text="${q.subject}"></td>
+          <td>
+            <span th:if="${q.status.name() == 'OPEN'}" class="badge badge-warn">Open</span>
+            <span th:if="${q.status.name() == 'RESOLVED'}" class="badge badge-ok">Resolved</span>
+          </td>
+          <td th:text="${q.adminNote != null and !q.adminNote.isBlank() ? q.adminNote : '—'}"></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

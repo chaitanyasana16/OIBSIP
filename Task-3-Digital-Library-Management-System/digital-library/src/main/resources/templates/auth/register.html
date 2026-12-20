@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Register')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+<main class="container">
+  <div class="card auth-card">
+    <h1>Member Registration</h1>
+    <div th:replace="~{fragments/layout :: flash}"></div>
+
+    <form th:action="@{/register}" th:object="${registerForm}" method="post" novalidate>
+      <div class="field">
+        <label for="name">Full Name</label>
+        <input id="name" type="text" th:field="*{name}" required>
+        <span class="field-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" type="email" th:field="*{email}" required>
+        <span class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+      </div>
+      <div class="field">
+        <label for="username">Username</label>
+        <input id="username" type="text" th:field="*{username}" required>
+        <span class="field-error" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></span>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" type="password" th:field="*{password}" required>
+        <span class="muted">Min 8 characters, at least one letter and one digit.</span>
+        <span class="field-error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></span>
+      </div>
+      <div class="field">
+        <label for="confirmPassword">Confirm Password</label>
+        <input id="confirmPassword" type="password" th:field="*{confirmPassword}" required>
+        <span class="field-error" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}"></span>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%">Create Account</button>
+    </form>
+  </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

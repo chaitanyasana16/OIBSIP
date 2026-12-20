@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Engineering Textbooks')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+<main class="container">
+  <!-- Clear welcome hero explaining the library in 3 simple steps -->
+  <section class="hero-card">
+    <div>
+      <p class="hero-eyebrow">For Engineering Students &amp; Faculty</p>
+      <h1>Browse, Issue &amp; Reserve Textbooks Easily</h1>
+      <p class="hero-sub">
+        Find textbooks across 6 engineering departments. Borrow up to <strong>3 books</strong> for
+        <strong>14 days</strong>. Late return fine: <strong>₹5/day</strong>. If a book is out of stock, reserve your spot in line!
+      </p>
+    </div>
+    <div class="hero-steps">
+      <div class="step-pill"><strong>1. Find</strong> Search by subject or author</div>
+      <div class="step-pill"><strong>2. Issue</strong> Click View &rarr; Issue Book</div>
+      <div class="step-pill"><strong>3. Return</strong> Manage in My Loans</div>
+    </div>
+  </section>
+
+  <!-- Quick demo sign-in hint for anonymous visitors -->
+  <div class="demo-strip" sec:authorize="isAnonymous()">
+    <span><strong>Quick Demo Logins:</strong>
+      Student: <code>member1</code> / <code>Member@123</code> &nbsp;·&nbsp;
+      Overdue Test: <code>member2</code> / <code>Member@123</code> &nbsp;·&nbsp;
+      Admin/Librarian: <code>admin</code> / <code>Admin@123</code>
+    </span>
+    <a th:href="@{/login}" class="btn btn-primary btn-sm">Sign In Now</a>
+  </div>
+
+  <div th:replace="~{fragments/layout :: flash}"></div>
+
+  <div class="card">
+    <div class="page-header" style="margin-bottom:10px">
+      <h2 style="margin:0">Engineering Department Filter</h2>
+      <span class="muted" th:text="${booksPage.totalElements} + ' textbook(s) found'">0 books</span>
+    </div>
+
+    <!-- One-click department pill filters -->
+    <div class="chip-bar">
+      <a th:href="@{/books(keyword=${keyword})}" class="chip"
+         th:classappend="${selectedCategoryId == null} ? 'active' : ''">All Departments</a>
+      <a th:each="c : ${categories}"
+         th:href="@{/books(categoryId=${c.id}, keyword=${keyword})}"
+         class="chip"
+         th:classappend="${selectedCategoryId != null and selectedCategoryId == c.id} ? 'active' : ''"
+         th:text="${c.name}"></a>
+    </div>
+
+    <form th:action="@{/books}" method="get" class="filter-bar" style="margin-top:12px">
+      <input type="hidden" name="categoryId" th:value="${selectedCategoryId}">
+      <div class="field grow">
+        <label for="keyword">Search by Book Title or Author</label>
+        <input id="keyword" name="keyword" type="text" th:value="${keyword}"
+               placeholder="e.g. Algorithms, Silberschatz, Thermodynamics, Grewal...">
+      </div>
+      <button type="submit" class="btn btn-primary" style="margin-bottom:12px">Search</button>
+      <a th:href="@{/books}" class="btn btn-secondary" style="margin-bottom:12px">Reset</a>
+    </form>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+        <tr>
+          <th>Textbook Title</th>
+          <th>Author</th>
+          <th>Department</th>
+          <th>Availability</th>
+          <th>Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:if="${booksPage.isEmpty()}">
+          <td colspan="5" class="muted" style="text-align:center">No textbooks match your search. Try clicking "Reset".</td>
+        </tr>
+        <tr th:each="book : ${booksPage.content}">
+          <td>
+            <a th:href="@{/books/{id}(id=${book.id})}" th:text="${book.title}" style="font-weight:600"></a>
+            <div class="muted" style="font-size:0.78rem" th:text="'ISBN: ' + ${book.isbn}"></div>
+          </td>
+          <td th:text="${book.author}"></td>
+          <td th:text="${book.category.name}"></td>
+          <td>
+            <span th:if="${book.availableQuantity > 0}" class="badge badge-ok"
+                  th:text="${book.availableQuantity} + ' of ' + ${book.totalQuantity} + ' available'"></span>
+            <span th:if="${book.availableQuantity == 0}" class="badge badge-warn">All copies issued</span>
+          </td>
+          <td>
+            <a th:href="@{/books/{id}(id=${book.id})}" class="btn btn-sm"
+               th:classappend="${book.availableQuantity > 0} ? 'btn-primary' : 'btn-secondary'"
+               th:text="${book.availableQuantity > 0} ? 'View & Issue' : 'View / Reserve'"></a>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pagination" th:if="${booksPage.totalPages > 1}">
+      <a class="btn btn-secondary btn-sm" th:if="${!booksPage.first}"
+         th:href="@{/books(page=${booksPage.number - 1}, categoryId=${selectedCategoryId}, keyword=${keyword})}">Previous</a>
+      <span class="muted" th:text="'Page ' + (${booksPage.number} + 1) + ' of ' + ${booksPage.totalPages}"></span>
+      <a class="btn btn-secondary btn-sm" th:if="${!booksPage.last}"
+         th:href="@{/books(page=${booksPage.number + 1}, categoryId=${selectedCategoryId}, keyword=${keyword})}">Next</a>
+    </div>
+  </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

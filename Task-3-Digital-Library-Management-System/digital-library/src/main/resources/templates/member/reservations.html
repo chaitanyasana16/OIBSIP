@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('My Reservations')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+<main class="container">
+  <div class="page-header">
+    <h1>My Reservations</h1>
+    <a th:href="@{/books}" class="btn btn-secondary">Browse Catalogue</a>
+  </div>
+  <div th:replace="~{fragments/layout :: flash}"></div>
+
+  <div class="card">
+    <div class="table-wrap">
+      <table>
+        <thead>
+        <tr>
+          <th>Book</th>
+          <th>Reserved On</th>
+          <th>Status</th>
+          <th>Queue Position</th>
+          <th>Hold Expires</th>
+          <th>Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:if="${#lists.isEmpty(reservations)}">
+          <td colspan="6" class="muted" style="text-align:center">No reservations found.</td>
+        </tr>
+        <tr th:each="r : ${reservations}">
+          <td th:text="${r.book.title}"></td>
+          <td th:text="${#temporals.format(r.createdAt, 'dd MMM yyyy')}"></td>
+          <td>
+            <span th:if="${r.status.name() == 'WAITING'}" class="badge badge-warn">Waiting</span>
+            <span th:if="${r.status.name() == 'READY'}" class="badge badge-ok">Ready for Pickup</span>
+            <span th:if="${r.status.name() == 'FULFILLED'}" class="badge badge-info">Fulfilled</span>
+            <span th:if="${r.status.name() == 'CANCELLED'}" class="badge badge-info">Cancelled</span>
+            <span th:if="${r.status.name() == 'EXPIRED'}" class="badge badge-danger">Expired</span>
+          </td>
+          <td th:text="${r.status.name() == 'WAITING' ? '#' + queuePositions[r.id] : '—'}"></td>
+          <td th:text="${r.holdExpiresAt != null ? #temporals.format(r.holdExpiresAt, 'dd MMM yyyy HH:mm') : '—'}"></td>
+          <td>
+            <div class="actions" style="margin-top:0">
+              <form th:if="${r.status.name() == 'READY'}" th:action="@{/loans/issue/{id}(id=${r.book.id})}" method="post">
+                <button type="submit" class="btn btn-primary btn-sm">Issue Now</button>
+              </form>
+              <form th:if="${r.status.name() == 'WAITING' or r.status.name() == 'READY'}"
+                    th:action="@{/reservations/{id}/cancel(id=${r.id})}" method="post"
+                    onsubmit="return confirm('Cancel this reservation?');">
+                <button type="submit" class="btn btn-danger btn-sm">Cancel</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

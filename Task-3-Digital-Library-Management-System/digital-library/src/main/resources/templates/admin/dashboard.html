@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Admin Dashboard')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+<main class="container">
+  <div class="page-header">
+    <h1>Admin Dashboard</h1>
+    <a th:href="@{/admin/books/new}" class="btn btn-primary">+ Add Book</a>
+  </div>
+  <div th:replace="~{fragments/layout :: flash}"></div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Total Titles</div>
+      <div class="kpi-value" th:text="${stats.totalTitles}">0</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Copies Issued</div>
+      <div class="kpi-value" th:text="${stats.copiesIssued}">0</div>
+    </div>
+    <div class="kpi-card" th:classappend="${stats.overdueLoans > 0} ? 'kpi-danger' : ''">
+      <div class="kpi-label">Overdue Loans</div>
+      <div class="kpi-value" th:text="${stats.overdueLoans}">0</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Members</div>
+      <div class="kpi-value" th:text="${stats.members}">0</div>
+    </div>
+    <div class="kpi-card" th:classappend="${stats.unpaidFinesTotal.signum() > 0} ? 'kpi-danger' : ''">
+      <div class="kpi-label">Unpaid Fines</div>
+      <div class="kpi-value" th:text="'₹' + ${#numbers.formatDecimal(stats.unpaidFinesTotal, 1, 2)}">₹0.00</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Open Queries</div>
+      <div class="kpi-value" th:text="${stats.openQueries}">0</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Quick Actions</h2>
+    <div class="actions">
+      <a th:href="@{/admin/books}" class="btn btn-secondary">Manage Books</a>
+      <a th:href="@{/admin/loans}" class="btn btn-secondary">View Active Loans</a>
+      <a th:href="@{/admin/members}" class="btn btn-secondary">Manage Members</a>
+      <a th:href="@{/admin/fines}" class="btn btn-secondary">Manage Fines</a>
+      <a th:href="@{/admin/queries}" class="btn btn-secondary">View Queries</a>
+    </div>
+  </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

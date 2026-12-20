@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="700" viewBox="0 0 1100 700">
+  <rect width="1100" height="700" fill="#f4f7fb"/>
+  <rect width="220" height="700" fill="#153b36"/>
+  <text x="32" y="70" fill="#fff" font-family="Arial" font-size="32" font-weight="700">Libra</text>
+  <text x="32" y="105" fill="#a9c2bd" font-family="Arial" font-size="16">Digital collection</text>
+  <rect x="22" y="160" width="176" height="48" rx="8" fill="#28564f"/>
+  <text x="42" y="191" fill="#fff" font-family="Arial" font-size="16">Catalog</text>
+  <text x="260" y="55" fill="#6a827d" font-family="Arial" font-size="14" font-weight="700">LIBRARY DASHBOARD</text>
+  <text x="260" y="95" fill="#1e293b" font-family="Arial" font-size="32" font-weight="700">Book catalog</text>
+  <rect x="820" y="48" width="230" height="50" rx="10" fill="#fff" stroke="#dbe3e8"/>
+  <rect x="260" y="125" width="160" height="85" rx="12" fill="#fff" stroke="#e4ebef"/>
+  <rect x="438" y="125" width="160" height="85" rx="12" fill="#fff" stroke="#e4ebef"/>
+  <g fill="#fff" stroke="#e4ebef"><rect x="260" y="230" width="245" height="180" rx="14"/><rect x="525" y="230" width="245" height="180" rx="14"/><rect x="790" y="230" width="245" height="180" rx="14"/></g>
+  <g fill="#1e293b" font-family="Arial" font-size="18" font-weight="700"><text x="280" y="275">The Great Gatsby</text><text x="545" y="275">A Brief History</text><text x="810" y="275">The Alchemist</text></g>
+</svg>

@@ -2,11 +2,13 @@
 target/
 **/target/
 
-# SQLite runtime database
+# SQLite / H2 runtime database
 *.db
 *.db-journal
 *.db-shm
 *.db-wal
+data/
+**/data/
 
 # IDE and OS files
 .idea/

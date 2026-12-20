@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${isEdit} ? 'Edit Book' : 'Add Book')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+<main class="container">
+  <div class="page-header">
+    <h1 th:text="${isEdit} ? 'Edit Book' : 'Add New Book'">Book Form</h1>
+    <a th:href="@{/admin/books}" class="btn btn-secondary">Back to Books</a>
+  </div>
+  <div th:replace="~{fragments/layout :: flash}"></div>
+
+  <div class="card" style="max-width:620px">
+    <form th:action="${isEdit} ? @{/admin/books/{id}/edit(id=${bookId})} : @{/admin/books/new}"
+          th:object="${bookForm}" method="post" novalidate>
+      <div class="field">
+        <label for="title">Title</label>
+        <input id="title" type="text" th:field="*{title}" required>
+        <span class="field-error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></span>
+      </div>
+      <div class="field">
+        <label for="author">Author</label>
+        <input id="author" type="text" th:field="*{author}" required>
+        <span class="field-error" th:if="${#fields.hasErrors('author')}" th:errors="*{author}"></span>
+      </div>
+      <div class="field">
+        <label for="isbn">ISBN (ISBN-10 or ISBN-13 with check digit)</label>
+        <input id="isbn" type="text" th:field="*{isbn}" required>
+        <span class="field-error" th:if="${#fields.hasErrors('isbn')}" th:errors="*{isbn}"></span>
+      </div>
+      <div class="field">
+        <label for="categoryId">Existing Category</label>
+        <select id="categoryId" th:field="*{categoryId}">
+          <option value="">— Select Category —</option>
+          <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}"></option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="newCategoryName">Or Add New Category Inline</label>
+        <input id="newCategoryName" type="text" th:field="*{newCategoryName}" placeholder="Leave blank to use selected category">
+        <span class="field-error" th:if="${#fields.hasErrors('newCategoryName')}" th:errors="*{newCategoryName}"></span>
+      </div>
+      <div class="field">
+        <label for="totalQuantity">Total Quantity</label>
+        <input id="totalQuantity" type="number" min="0" th:field="*{totalQuantity}" required>
+        <span class="field-error" th:if="${#fields.hasErrors('totalQuantity')}" th:errors="*{totalQuantity}"></span>
+      </div>
+      <div class="actions">
+        <button type="submit" class="btn btn-primary" th:text="${isEdit} ? 'Save Changes' : 'Add Book'">Save</button>
+        <a th:href="@{/admin/books}" class="btn btn-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

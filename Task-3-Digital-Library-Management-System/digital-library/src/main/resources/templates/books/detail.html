@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Book Details')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+<main class="container">
+  <div class="page-header">
+    <h1 th:text="${book.title}">Book Title</h1>
+    <a th:href="@{/books}" class="btn btn-secondary">Back to Catalogue</a>
+  </div>
+  <div th:replace="~{fragments/layout :: flash}"></div>
+
+  <div class="card">
+    <dl class="detail-grid">
+      <dt>Author</dt><dd th:text="${book.author}"></dd>
+      <dt>Category</dt><dd th:text="${book.category.name}"></dd>
+      <dt>ISBN</dt><dd th:text="${book.isbn}"></dd>
+      <dt>Total Copies</dt><dd th:text="${book.totalQuantity}"></dd>
+      <dt>Availability</dt>
+      <dd>
+        <span th:if="${book.availableQuantity > 0}" class="badge badge-ok"
+              th:text="${book.availableQuantity} + ' of ' + ${book.totalQuantity} + ' available'"></span>
+        <span th:if="${book.availableQuantity == 0}" class="badge badge-warn">All copies issued</span>
+      </dd>
+    </dl>
+
+    <div class="actions" sec:authorize="hasRole('USER')">
+      <form th:if="${book.availableQuantity > 0 or hasReadyHold}" th:action="@{/loans/issue/{id}(id=${book.id})}" method="post">
+        <button type="submit" class="btn btn-primary" th:disabled="${hasActiveLoan}">
+          <span th:text="${hasReadyHold ? 'Issue Held Copy' : 'Issue Book'}">Issue Book</span>
+        </button>
+      </form>
+      <form th:if="${book.availableQuantity == 0 and !hasActiveLoan and !hasActiveReservation and !hasReadyHold}"
+            th:action="@{/reservations/book/{id}(id=${book.id})}" method="post">
+        <button type="submit" class="btn btn-primary">Reserve Book (FIFO Queue)</button>
+      </form>
+      <span th:if="${hasActiveLoan}" class="badge badge-info">Already issued to you</span>
+      <span th:if="${hasActiveReservation and !hasReadyHold}" class="badge badge-info">Already reserved by you</span>
+    </div>
+
+    <p class="muted" sec:authorize="isAnonymous()" style="margin-top:16px">
+      <a th:href="@{/login}">Sign in</a> as a member to issue or reserve this book.
+    </p>
+  </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

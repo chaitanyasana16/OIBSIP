@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Query Detail')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+<main class="container">
+  <div class="page-header">
+    <h1 th:text="${queryItem.subject}">Query</h1>
+    <a th:href="@{/admin/queries}" class="btn btn-secondary">Back to Queries</a>
+  </div>
+  <div th:replace="~{fragments/layout :: flash}"></div>
+
+  <div class="card">
+    <dl class="detail-grid">
+      <dt>Member</dt><dd th:text="${queryItem.member.name} + ' (' + ${queryItem.member.email} + ')'"></dd>
+      <dt>Submitted</dt><dd th:text="${#temporals.format(queryItem.createdAt, 'dd MMM yyyy HH:mm')}"></dd>
+      <dt>Status</dt>
+      <dd>
+        <span th:if="${queryItem.status.name() == 'OPEN'}" class="badge badge-warn">Open</span>
+        <span th:if="${queryItem.status.name() == 'RESOLVED'}" class="badge badge-ok">Resolved</span>
+      </dd>
+      <dt>Message</dt><dd th:text="${queryItem.message}"></dd>
+    </dl>
+  </div>
+
+  <div class="card" style="max-width:640px">
+    <h2>Resolve Query</h2>
+    <form th:action="@{/admin/queries/{id}/resolve(id=${queryItem.id})}" th:object="${resolveForm}" method="post" style="margin-top:12px">
+      <div class="field">
+        <label for="adminNote">Admin Reply Note (optional)</label>
+        <textarea id="adminNote" rows="4" th:field="*{adminNote}" maxlength="1000"></textarea>
+        <span class="field-error" th:if="${#fields.hasErrors('adminNote')}" th:errors="*{adminNote}"></span>
+      </div>
+      <button type="submit" class="btn btn-primary">Mark as Resolved</button>
+    </form>
+  </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
