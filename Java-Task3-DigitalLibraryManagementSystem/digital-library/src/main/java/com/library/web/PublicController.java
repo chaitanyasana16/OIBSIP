@@ -108,7 +108,7 @@ public class PublicController {
 
         boolean isMember = authentication != null && authentication.getAuthorities().stream()
                 .anyMatch(a -> "ROLE_USER".equals(a.getAuthority()));
-        if (isMember) {
+        if (authentication != null && isMember) {
             User member = userService.getByUsername(authentication.getName());
             model.addAttribute("hasActiveLoan", loanService.hasActiveLoanForBook(member.getId(), id));
             model.addAttribute("hasActiveReservation", reservationService.hasActiveReservation(member.getId(), id));

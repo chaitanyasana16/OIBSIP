@@ -16,6 +16,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrlPattern;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import java.util.Objects;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -66,7 +67,7 @@ class SecurityWebTest {
                 .andExpect(status().is3xxRedirection());
 
         // Ensure loan is still ACTIVE
-        var after = loanRepository.findById(member1LoanId).orElseThrow();
+        var after = loanRepository.findById(Objects.requireNonNull(member1LoanId)).orElseThrow();
         org.junit.jupiter.api.Assertions.assertEquals(com.library.domain.LoanStatus.ACTIVE, after.getStatus());
         org.junit.jupiter.api.Assertions.assertEquals(Role.USER, member1.getRole());
     }
