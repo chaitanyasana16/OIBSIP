@@ -63,7 +63,7 @@ class SecurityWebTest {
         Long member1LoanId = loanRepository.findByMemberIdOrderByIssueDateDescIdDesc(member1.getId())
                 .get(0).getId();
 
-        mockMvc.perform(post("/loans/" + member1LoanId + "/return").with(csrf()))
+        mockMvc.perform(post("/loans/" + member1LoanId + "/return").with(Objects.requireNonNull(csrf())))
                 .andExpect(status().is3xxRedirection());
 
         // Ensure loan is still ACTIVE
