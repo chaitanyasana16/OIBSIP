@@ -3,96 +3,256 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Engineering Digital Library — Launch Guide</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      padding: 32px 16px;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%);
-      color: #f8fafc;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .card {
-      width: 100%;
-      max-width: 680px;
-      background: #ffffff;
-      color: #162033;
-      border-radius: 14px;
-      padding: 32px;
-      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.35);
-    }
-    .eyebrow {
-      margin: 0 0 6px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #1d4ed8;
-    }
-    h1 { margin: 0 0 8px; font-size: 1.7rem; }
-    p { margin: 0 0 16px; color: #475569; line-height: 1.5; }
-    .btn {
-      display: inline-block;
-      padding: 12px 22px;
-      background: #1d4ed8;
-      color: #fff;
-      font-weight: 700;
-      border-radius: 8px;
-      text-decoration: none;
-      margin-bottom: 20px;
-    }
-    .btn:hover { background: #1e40af; }
-    .box {
-      background: #f4f6fa;
-      border: 1px solid #d8e0ec;
-      border-radius: 10px;
-      padding: 14px 16px;
-      margin-top: 12px;
-      font-size: 0.9rem;
-    }
-    pre {
-      margin: 8px 0 0;
-      padding: 10px 12px;
-      background: #0f172a;
-      color: #e2e8f0;
-      border-radius: 7px;
-      overflow-x: auto;
-      font-size: 0.82rem;
-    }
-    ul { margin: 8px 0 0; padding-left: 18px; color: #334155; }
-    li { margin-bottom: 4px; }
-  </style>
+  <title>Engineering Digital Library</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="card">
-    <p class="eyebrow">Task 3 · Spring Boot 3 + Thymeleaf + Spring Security 6</p>
-    <h1>Engineering Digital Library</h1>
-    <p>
-      The full application (26 engineering textbooks across 6 departments, issuing/returns,
-      ₹5/day overdue fines, FIFO advance reservations, member management, and query system)
-      runs as a Spring Boot web server inside <code>digital-library/</code>.
-    </p>
-    <a class="btn" href="http://localhost:8080">Open App (http://localhost:8080)</a>
-
-    <div class="box">
-      <strong>Start the server (if localhost:8080 is not running):</strong>
-      <pre>cd "c:\Users\chait\Downloads\OIBSIP\Task-3-Digital-Library-Management-System\digital-library"
-java -jar target\library.jar</pre>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#catalogue" data-view="catalogue">Engineering Digital Library</a>
+      <nav class="nav-links" id="navLinks"></nav>
     </div>
+  </header>
 
-    <div class="box">
-      <strong>Demo Accounts:</strong>
-      <ul>
-        <li><strong>Student (CSE):</strong> <code>member1</code> / <code>Member@123</code></li>
-        <li><strong>Student (ECE, has overdue book):</strong> <code>member2</code> / <code>Member@123</code></li>
-        <li><strong>Librarian (Admin):</strong> <code>admin</code> / <code>Admin@123</code></li>
-      </ul>
-    </div>
+  <main class="container">
+    <div id="flashMessage" class="alert" role="status" hidden></div>
+
+    <!-- CATALOGUE VIEW -->
+    <section id="view-catalogue" class="view">
+      <section class="hero-card">
+        <div>
+          <p class="hero-eyebrow">For Engineering Students &amp; Faculty</p>
+          <h1>Browse, Issue &amp; Reserve Textbooks Easily</h1>
+          <p class="hero-sub">
+            26 engineering textbooks across 6 departments. Borrow up to <strong>3 books</strong> for
+            <strong>14 days</strong>. Late return fine: <strong>₹5/day</strong>. Out of stock? Reserve in the FIFO queue!
+          </p>
+        </div>
+        <div class="hero-steps">
+          <div class="step-pill"><strong>1. Find</strong> Click a department or search</div>
+          <div class="step-pill"><strong>2. Issue</strong> Sign in &amp; click Issue Book</div>
+          <div class="step-pill"><strong>3. Return</strong> Manage in My Loans</div>
+        </div>
+      </section>
+
+      <div id="demoBanner" class="demo-strip">
+        <span><strong>Demo Logins:</strong>
+          Student: <code>member1 / Member@123</code> ·
+          Overdue Test: <code>member2 / Member@123</code> ·
+          Admin: <code>admin / Admin@123</code>
+        </span>
+        <button type="button" class="btn btn-primary btn-sm" id="heroLoginBtn">Sign In Now</button>
+      </div>
+
+      <div class="card">
+        <div class="page-header" style="margin-bottom:10px">
+          <h2>Engineering Department Filter</h2>
+          <span class="muted" id="catalogCount"></span>
+        </div>
+        <div class="chip-bar" id="departmentChips"></div>
+
+        <form id="searchForm" class="filter-bar" style="margin-top:14px">
+          <div class="field grow">
+            <label for="searchInput">Search by Textbook Title or Author</label>
+            <input id="searchInput" type="text" placeholder="e.g. Algorithms, Silberschatz, Thermodynamics, Grewal...">
+          </div>
+          <button type="submit" class="btn btn-primary">Search</button>
+          <button type="button" class="btn btn-secondary" id="resetSearchBtn">Reset</button>
+        </form>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Textbook Title</th>
+                <th>Author</th>
+                <th>Department</th>
+                <th>Availability</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="catalogBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOGIN VIEW -->
+    <section id="view-login" class="view" hidden>
+      <div class="card auth-card">
+        <h1>Sign In</h1>
+        <p class="muted">Engineering Digital Library Portal</p>
+        <form id="loginForm">
+          <div class="field">
+            <label for="loginUser">Username</label>
+            <input id="loginUser" type="text" required autocomplete="username">
+          </div>
+          <div class="field">
+            <label for="loginPass">Password</label>
+            <input id="loginPass" type="password" required autocomplete="current-password">
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%">Login</button>
+        </form>
+        <div class="rules-box">
+          <strong>Demo Accounts</strong>
+          <ul>
+            <li><strong>Student (CSE):</strong> <code>member1</code> / <code>Member@123</code></li>
+            <li><strong>Student (ECE, has overdue book):</strong> <code>member2</code> / <code>Member@123</code></li>
+            <li><strong>Librarian (Admin):</strong> <code>admin</code> / <code>Admin@123</code></li>
+          </ul>
+        </div>
+        <p class="muted" style="margin-top:14px">
+          New student? <a href="#register" data-view="register">Create an account</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- REGISTER VIEW -->
+    <section id="view-register" class="view" hidden>
+      <div class="card auth-card">
+        <h1>Student Registration</h1>
+        <form id="registerForm">
+          <div class="field"><label for="regName">Full Name</label><input id="regName" required></div>
+          <div class="field"><label for="regEmail">Email</label><input id="regEmail" type="email" required></div>
+          <div class="field"><label for="regUser">Username</label><input id="regUser" minlength="3" required></div>
+          <div class="field">
+            <label for="regPass">Password</label>
+            <input id="regPass" type="password" minlength="8" required>
+            <span class="muted">Min 8 chars, at least 1 letter and 1 digit.</span>
+          </div>
+          <div class="field"><label for="regConfirm">Confirm Password</label><input id="regConfirm" type="password" required></div>
+          <button type="submit" class="btn btn-primary" style="width:100%">Create Account</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- MEMBER: MY LOANS -->
+    <section id="view-loans" class="view" hidden>
+      <div class="page-header"><h1>My Loans</h1></div>
+      <div class="card table-wrap">
+        <table>
+          <thead><tr><th>Book</th><th>Issue Date</th><th>Due Date</th><th>Return Date</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody id="myLoansBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- MEMBER: MY RESERVATIONS -->
+    <section id="view-reservations" class="view" hidden>
+      <div class="page-header"><h1>My Reservations</h1></div>
+      <div class="card table-wrap">
+        <table>
+          <thead><tr><th>Book</th><th>Reserved On</th><th>Status</th><th>Queue Pos</th><th>Action</th></tr></thead>
+          <tbody id="myReservationsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- MEMBER: MY FINES -->
+    <section id="view-fines" class="view" hidden>
+      <div class="page-header">
+        <h1>My Fines</h1>
+        <span class="badge badge-danger" id="myUnpaidTotal">Unpaid Total: ₹0.00</span>
+      </div>
+      <div class="card table-wrap">
+        <table>
+          <thead><tr><th>Book</th><th>Due Date</th><th>Return Date</th><th>Amount</th><th>Status</th></tr></thead>
+          <tbody id="myFinesBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- MEMBER: CONTACT QUERIES -->
+    <section id="view-queries" class="view" hidden>
+      <div class="page-header"><h1>Contact Library</h1></div>
+      <div class="card">
+        <h2>Submit a Query</h2>
+        <form id="queryForm" style="margin-top:12px">
+          <div class="field"><label for="qSubject">Subject</label><input id="qSubject" maxlength="150" required></div>
+          <div class="field"><label for="qMessage">Message (max 1000 chars)</label><textarea id="qMessage" rows="3" maxlength="1000" required></textarea></div>
+          <button type="submit" class="btn btn-primary">Send Query</button>
+        </form>
+      </div>
+      <div class="card table-wrap">
+        <h2>My Past Queries</h2>
+        <table style="margin-top:10px">
+          <thead><tr><th>Date</th><th>Subject</th><th>Status</th><th>Admin Note</th></tr></thead>
+          <tbody id="myQueriesBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ADMIN DASHBOARD -->
+    <section id="view-admin" class="view" hidden>
+      <div class="page-header">
+        <h1>Admin Dashboard</h1>
+        <span class="muted">Manage books, loans, members, fines &amp; queries</span>
+      </div>
+      <div class="kpi-grid" id="adminKpis"></div>
+
+      <div class="card">
+        <div class="subtabs" id="adminTabs">
+          <button type="button" class="chip active" data-tab="books">Books CRUD</button>
+          <button type="button" class="chip" data-tab="loans">Issued / Overdue Loans</button>
+          <button type="button" class="chip" data-tab="members">Members</button>
+          <button type="button" class="chip" data-tab="fines">Fines</button>
+          <button type="button" class="chip" data-tab="queries">Queries</button>
+        </div>
+
+        <div id="admin-tab-books" class="admin-tab">
+          <form id="adminBookForm" class="filter-bar" style="margin-top:14px">
+            <input type="hidden" id="editBookId">
+            <div class="field grow"><label>Title</label><input id="bTitle" required></div>
+            <div class="field grow"><label>Author</label><input id="bAuthor" required></div>
+            <div class="field"><label>ISBN</label><input id="bIsbn" required></div>
+            <div class="field"><label>Department</label><select id="bCat"></select></div>
+            <div class="field" style="width:90px"><label>Qty</label><input id="bQty" type="number" min="0" value="2" required></div>
+            <button type="submit" class="btn btn-primary" id="saveBookBtn">Add Book</button>
+            <button type="button" class="btn btn-secondary" id="cancelEditBtn" hidden>Cancel</button>
+          </form>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Title</th><th>Author</th><th>ISBN</th><th>Department</th><th>Copies</th><th>Actions</th></tr></thead>
+              <tbody id="adminBooksBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="admin-tab-loans" class="admin-tab table-wrap" hidden>
+          <table style="margin-top:14px">
+            <thead><tr><th>Book</th><th>Member</th><th>Issue Date</th><th>Due Date</th><th>Overdue</th><th>Projected Fine</th></tr></thead>
+            <tbody id="adminLoansBody"></tbody>
+          </table>
+        </div>
+
+        <div id="admin-tab-members" class="admin-tab table-wrap" hidden>
+          <table style="margin-top:14px">
+            <thead><tr><th>Name</th><th>Username</th><th>Email</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="adminMembersBody"></tbody>
+          </table>
+        </div>
+
+        <div id="admin-tab-fines" class="admin-tab table-wrap" hidden>
+          <table style="margin-top:14px">
+            <thead><tr><th>Member</th><th>Book</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="adminFinesBody"></tbody>
+          </table>
+        </div>
+
+        <div id="admin-tab-queries" class="admin-tab table-wrap" hidden>
+          <table style="margin-top:14px">
+            <thead><tr><th>Date</th><th>Member</th><th>Subject</th><th>Message</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="adminQueriesBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="footer">
+    <div class="container">Engineering Digital Library · Task 3 (Browser App + Spring Boot 3 server in <code>digital-library/</code>)</div>
+  </footer>
+
+  <script src="app.js"></script>
 </body>
 </html>
